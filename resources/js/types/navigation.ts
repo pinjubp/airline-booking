@@ -8,7 +8,14 @@ export type BreadcrumbItem = {
 
 export type NavItem = {
     title: string;
+     //href: string; // Ensure this matches what your routes return (usually a string)
     href: NonNullable<InertiaLinkProps['href']>;
+
     icon?: LucideIcon | null;
     isActive?: boolean;
+    // Add this line below to allow sub-menus
+    items?: { // Enables sub-menus 
+        title: string; 
+        href: NonNullable<InertiaLinkProps['href']>; 
+    }[]; 
 };
